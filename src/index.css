@@ -1,0 +1,356 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap");
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* تفعيل dark: مع class .dark (بديل darkMode: ['class']) */
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Fonts من config v3 */
+  --font-sans: "IBM Plex Sans Arabic", sans-serif;
+  --font-display: "Amiri", serif;
+
+  /* Animations + Keyframes من config v3 */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-slide-in-right: slide-in-right 0.4s ease-out forwards;
+  --animate-scale-in: scale-in 0.3s ease-out forwards;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 hsl(var(--primary) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 20px 4px hsl(var(--primary) / 0.15);
+    }
+  }
+}
+
+@theme inline {
+  /* ربط ألوان Tailwind بمتغيرات الـ CSS (نفس فكرة config v3) */
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+
+  /* borderRadius من config v3 */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+[data-font-size="small"] {
+  font-size: 14px;
+}
+[data-font-size="medium"] {
+  font-size: 16px;
+}
+[data-font-size="large"] {
+  font-size: 18px;
+}
+
+/* Container settings من config v3 */
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 2rem;
+
+  /* نفس max-width الافتراضي للـ container + تعديل 2xl لـ 1400px */
+  @variant sm {
+    max-width: 640px;
+  }
+  @variant md {
+    max-width: 768px;
+  }
+  @variant lg {
+    max-width: 1024px;
+  }
+  @variant xl {
+    max-width: 1280px;
+  }
+  @variant 2xl {
+    max-width: 1400px;
+  }
+}
+@layer base {
+  :root {
+    /* ✅ add these */
+    --success: 142 72% 29%;
+    --success-foreground: 0 0% 98%;
+  }
+
+  .dark {
+    /* ✅ add these too (or keep same) */
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  :root {
+    --font-sans: "IBM Plex Sans Arabic", sans-serif;
+    --font-display: "Amiri", serif;
+
+    --background: 48 33% 97%;
+    --foreground: 210 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 25% 12%;
+
+    --primary: 162 55% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 160 25% 92%;
+    --secondary-foreground: 162 55% 25%;
+
+    --muted: 45 18% 93%;
+    --muted-foreground: 210 10% 45%;
+
+    --accent: 38 90% 52%;
+    --accent-foreground: 30 60% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 45 15% 88%;
+    --input: 45 15% 88%;
+    --ring: 162 55% 32%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 162 45% 12%;
+    --sidebar-foreground: 160 15% 90%;
+    --sidebar-primary: 38 90% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 162 40% 18%;
+    --sidebar-accent-foreground: 160 15% 90%;
+    --sidebar-border: 162 35% 20%;
+    --sidebar-ring: 38 90% 52%;
+    --sidebar-width: 16rem --success: 152 60% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 90% 52%;
+    --warning-foreground: 30 60% 15%;
+    --info: 200 80% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(162 55% 32%),
+      hsl(162 45% 42%)
+    );
+    --gradient-accent: linear-gradient(
+      135deg,
+      hsl(38 90% 52%),
+      hsl(42 95% 60%)
+    );
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(162 45% 12%),
+      hsl(162 55% 22%)
+    );
+    --shadow-card:
+      0 1px 3px 0 hsl(210 25% 12% / 0.04), 0 4px 12px 0 hsl(210 25% 12% / 0.06);
+    --shadow-elevated:
+      0 4px 20px 0 hsl(210 25% 12% / 0.08), 0 8px 32px 0 hsl(210 25% 12% / 0.04);
+
+    --shadow-sm: 0 1px 2px 0 hsl(var(--foreground) / 0.05);
+    --shadow-md:
+      0 4px 6px -1px hsl(var(--foreground) / 0.1),
+      0 2px 4px -1px hsl(var(--foreground) / 0.06);
+    --shadow-lg:
+      0 10px 15px -3px hsl(var(--foreground) / 0.1),
+      0 4px 6px -2px hsl(var(--foreground) / 0.05);
+  }
+
+  .dark {
+    --background: 210 25% 8%;
+    --foreground: 48 20% 92%;
+
+    --card: 210 20% 12%;
+    --card-foreground: 48 20% 92%;
+
+    --popover: 210 20% 12%;
+    --popover-foreground: 48 20% 92%;
+
+    --primary: 162 50% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 162 25% 18%;
+    --secondary-foreground: 160 25% 85%;
+
+    --muted: 210 15% 18%;
+    --muted-foreground: 210 10% 60%;
+
+    --accent: 38 85% 55%;
+    --accent-foreground: 30 60% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 15% 20%;
+    --input: 210 15% 20%;
+    --ring: 162 50% 45%;
+
+    --sidebar-background: 210 25% 6%;
+    --sidebar-foreground: 160 15% 85%;
+    --sidebar-primary: 38 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 14%;
+    --sidebar-accent-foreground: 160 15% 85%;
+    --sidebar-border: 210 15% 15%;
+    --sidebar-ring: 38 85% 55%;
+
+    /* ... your existing dark variables ... */
+
+    --success: 152 60% 42%;
+    --success-foreground: 0 0% 100%;
+
+    /* (recommended also add these if you use them) */
+    --warning: 38 85% 55%;
+    --warning-foreground: 30 60% 10%;
+
+    --info: 200 80% 60%;
+    --info-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: "IBM Plex Sans Arabic", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Amiri", serif;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .glass {
+    backdrop-filter: blur(12px);
+    background: hsl(var(--card) / 0.8);
+  }
+}

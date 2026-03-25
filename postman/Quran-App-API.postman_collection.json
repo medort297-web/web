@@ -1,0 +1,748 @@
+{
+  "info": {
+    "_postman_id": "6f427f42-0b26-4d1a-94f2-0d1ab1cd5c8a",
+    "name": "Quran App API",
+    "description": "Backend contract collection matching the current frontend integration in the Quran App project. The app currently uses a local mock API in the frontend, so these routes are the recommended HTTP endpoints for a real backend implementation. Public routes are marked as no-auth. All student routes require Bearer {{token}}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "month",
+      "value": "2"
+    },
+    {
+      "key": "year",
+      "value": "2026"
+    },
+    {
+      "key": "groupId",
+      "value": "mohanad"
+    }
+  ],
+  "item": [
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "Get Landing Content",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/landing",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "landing"
+              ]
+            },
+            "description": "Returns landing page content: stats, features, groups, monthly students, and all-time students."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Public Groups",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/groups",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "groups"
+              ]
+            },
+            "description": "Returns the list of public groups available for signup."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data && data.token) {",
+                  "  pm.collectionVariables.set('token', data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@quran.app\",\n  \"password\": \"12345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Logs in an existing student account and returns session token plus user data."
+          },
+          "response": []
+        },
+        {
+          "name": "Sign Up",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data && data.token) {",
+                  "  pm.collectionVariables.set('token', data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"طالب جديد\",\n  \"email\": \"newstudent@quran.app\",\n  \"phone\": \"+966501112233\",\n  \"password\": \"12345678\",\n  \"group\": \"{{groupId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/signup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            },
+            "description": "Creates a student account, assigns a group, logs the user in, and returns token plus user data."
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Ends the current session."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Student",
+      "item": [
+        {
+          "name": "Dashboard",
+          "item": [
+            {
+              "name": "Get Dashboard",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/student/dashboard",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "dashboard"
+                  ]
+                },
+                "description": "Returns dashboard summary for the logged-in student."
+              },
+              "response": []
+            },
+            {
+              "name": "Get Progress",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/student/progress",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "progress"
+                  ]
+                },
+                "description": "Returns memorization progress, review progress, chart points, and monthly statistics."
+              },
+              "response": []
+            },
+            {
+              "name": "Get Quran Progress",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/student/quran",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "quran"
+                  ]
+                },
+                "description": "Returns Juz progress cards for the current student."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Sessions & Calendar",
+          "item": [
+            {
+              "name": "Get Sessions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/student/sessions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "sessions"
+                  ]
+                },
+                "description": "Returns upcoming session, attendance stats, and attendance history grouped by month."
+              },
+              "response": []
+            },
+            {
+              "name": "Respond To Session",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"confirmed\",\n  \"eventId\": 301\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/student/sessions/response",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "sessions",
+                    "response"
+                  ]
+                },
+                "description": "Updates the response status for the next session or a specific calendar event. Allowed values: confirmed, excused, pending."
+              },
+              "response": []
+            },
+            {
+              "name": "Get Calendar",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/student/calendar?month={{month}}&year={{year}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "calendar"
+                  ],
+                  "query": [
+                    {
+                      "key": "month",
+                      "value": "{{month}}",
+                      "description": "Zero-based month value to match the current frontend implementation. Example: 2 means March."
+                    },
+                    {
+                      "key": "year",
+                      "value": "{{year}}"
+                    }
+                  ]
+                },
+                "description": "Returns calendar events, upcoming reminders, and monthly stats for the selected month/year."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Chat & Community",
+          "item": [
+            {
+              "name": "Get Chat",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/student/chat",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "chat"
+                  ]
+                },
+                "description": "Returns chat channels with teacher and group messages."
+              },
+              "response": []
+            },
+            {
+              "name": "Send Message",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"channel\": \"teacher\",\n  \"text\": \"السلام عليكم يا شيخ\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/student/chat/messages",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "chat",
+                    "messages"
+                  ]
+                },
+                "description": "Sends a message to one of the supported channels. Allowed channel values: teacher, group."
+              },
+              "response": []
+            },
+            {
+              "name": "Get Leaderboard",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/student/leaderboard",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "leaderboard"
+                  ]
+                },
+                "description": "Returns ranked students list. The current student can be flagged with isCurrentUser."
+              },
+              "response": []
+            },
+            {
+              "name": "Get Achievements",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/student/achievements",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "achievements"
+                  ]
+                },
+                "description": "Returns earned and in-progress achievement badges."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Payments",
+          "item": [
+            {
+              "name": "Get Payments",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/student/payments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "payments"
+                  ]
+                },
+                "description": "Returns payment plans, session packages, selected plan, donation amount, and payment history."
+              },
+              "response": []
+            },
+            {
+              "name": "Purchase Plan",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"planId\": \"premium\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/student/payments/plans/purchase",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "payments",
+                    "plans",
+                    "purchase"
+                  ]
+                },
+                "description": "Purchases or switches the current subscription plan."
+              },
+              "response": []
+            },
+            {
+              "name": "Purchase Session Package",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sessions\": 8\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/student/payments/packages/purchase",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "payments",
+                    "packages",
+                    "purchase"
+                  ]
+                },
+                "description": "Purchases a session package by number of sessions."
+              },
+              "response": []
+            },
+            {
+              "name": "Submit Donation",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": 50\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/student/payments/donations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "payments",
+                    "donations"
+                  ]
+                },
+                "description": "Stores a donation payment. Amount must be a positive number."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Settings",
+          "item": [
+            {
+              "name": "Get Settings",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/student/settings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "settings"
+                  ]
+                },
+                "description": "Returns profile, goals, notifications, and appearance settings."
+              },
+              "response": []
+            },
+            {
+              "name": "Save Settings - Profile",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"section\": \"profile\",\n  \"data\": {\n    \"name\": \"يوسف شوالي\",\n    \"email\": \"student@quran.app\",\n    \"phone\": \"+966 50 123 4567\",\n    \"city\": \"الرياض\",\n    \"bio\": \"طالب في حلقة تحفيظ القرآن الكريم.\",\n    \"avatar\": \"ي\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/student/settings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "settings"
+                  ]
+                },
+                "description": "Saves profile settings. Backend can ignore avatar in the request and derive it from the name."
+              },
+              "response": []
+            },
+            {
+              "name": "Save Settings - Goals",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"section\": \"goals\",\n  \"data\": {\n    \"dailyPages\": [2],\n    \"weeklyReview\": [5],\n    \"monthlyJuz\": [1],\n    \"targetCompletion\": \"2027-06\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/student/settings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "settings"
+                  ]
+                },
+                "description": "Saves goals-related settings."
+              },
+              "response": []
+            },
+            {
+              "name": "Save Settings - Notifications",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"section\": \"notifications\",\n  \"data\": {\n    \"sessionReminder\": true,\n    \"dailyReminder\": true,\n    \"progressUpdate\": true,\n    \"chatMessages\": true,\n    \"achievements\": true,\n    \"reminderTime\": \"07:00\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/student/settings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "settings"
+                  ]
+                },
+                "description": "Saves notification settings."
+              },
+              "response": []
+            },
+            {
+              "name": "Save Settings - Appearance",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"section\": \"appearance\",\n  \"data\": {\n    \"fontSize\": \"medium\",\n    \"language\": \"ar\",\n    \"theme\": \"light\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/student/settings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "student",
+                    "settings"
+                  ]
+                },
+                "description": "Saves appearance settings."
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
